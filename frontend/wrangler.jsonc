@@ -1,0 +1,10 @@
+{
+  // IMPORTANT: "name" must match the project name you typed in Cloudflare
+  "name": "portfolio",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist",
+    // makes /admin and /projects/... work when the page is refreshed
+    "not_found_handling": "single-page-application"
+  }
+}

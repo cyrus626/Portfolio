@@ -1,4 +1,4 @@
-# Deploying the portfolio (Neon + Render + Cloudflare Pages)
+# Deploying the portfolio (Neon + Render + Cloudflare)
 
 Do the steps in this order, because each service needs the address of the previous one.
 
@@ -21,20 +21,25 @@ New > Web Service > pick the repo.
   `FRONTEND_ORIGINS` (set in step 4), and `PYTHON_VERSION` (a full version such as 3.13.x, matching your laptop).
 - When it is live, open `https://YOUR-SERVICE.onrender.com/health`. It should return `{"status":"ok"}`.
 
-## 3. Cloudflare Pages (frontend)
-Workers & Pages > Create > Pages > connect the repo.
-- Root directory: `frontend`
+## 3. Cloudflare (frontend)
+Workers & Pages > Create > connect the repo. Cloudflare now deploys a site like this as a "Worker with static assets",
+configured by `frontend/wrangler.jsonc` (already included).
+- Project name: must match `"name"` in `frontend/wrangler.jsonc` (edit that file if you pick a different name)
+- Root directory / Path: `frontend`
 - Build command: `npm run build`
-- Build output directory: `dist`
-- Environment variable: `VITE_API_URL` = your Render URL (no trailing slash)
-Cloudflare serves `index.html` for unknown paths by default, so `/admin` and `/projects/...` work on refresh.
+- Deploy command: `npx wrangler deploy`
+- Non-production branch deploy command (only if preview builds are on): `npx wrangler versions upload`
+- Build variable: `VITE_API_URL` = your Render URL (no trailing slash). It must be a BUILD variable, because Vite bakes it in while building.
+- Keep preview builds off: preview addresses are different from your real one, so the backend's CORS would reject them.
+Your site will be at `https://<name>.<your-subdomain>.workers.dev`. `not_found_handling` in `wrangler.jsonc` makes
+`/admin` and `/projects/...` work when refreshed.
 
 ## 4. Connect them
-Back on Render, set `FRONTEND_ORIGINS` to your Pages address (for example `https://yourname.pages.dev`,
+Back on Render, set `FRONTEND_ORIGINS` to your site address (for example `https://portfolio.yourname.workers.dev`,
 no trailing slash; separate several with commas, such as a custom domain) and let it redeploy.
 
 ## 5. First use
-Open `https://YOUR-SITE.pages.dev/admin`, sign in, then fill in Profile, Site & theme, Skills and Projects.
+Open `https://YOUR-SITE.workers.dev/admin`, sign in, then fill in Profile, Site & theme, Skills and Projects.
 
 ## Notes
 - Free Render services sleep when idle, so the first visit after a quiet spell takes several seconds
