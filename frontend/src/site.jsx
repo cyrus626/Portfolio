@@ -35,7 +35,6 @@ export function SiteProvider({ children }) {
     } else {
       ["--hue", "--k", "--on-accent", "--al"].forEach((v) => root.removeProperty(v));
     }
-    document.title = data.settings.site_title;
   }, [data]);
 
   return <SiteCtx.Provider value={{ data, error, slow }}>{children}</SiteCtx.Provider>;

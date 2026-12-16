@@ -4,12 +4,18 @@ import { cvUrl, imageUrl } from "../api";
 import { useSite } from "../site";
 import { ContactForm, Tags } from "../components.jsx";
 import HeroDecor from "../HeroDecor.jsx";
+import { usePageMeta } from "../seo";
 
 export default function Home() {
   const { data } = useSite();
   const { settings, profile, projects, skills } = data;
   const sec = settings.sections;
   const { hash } = useLocation();
+
+  const title = profile.name
+    ? `${profile.name}${profile.headline ? " | " + profile.headline : ""}`
+    : settings.site_title;
+  usePageMeta(title, (profile.bio || profile.headline || "").replace(/\s+/g, " ").slice(0, 160));
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });

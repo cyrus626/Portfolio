@@ -45,3 +45,21 @@ Open `https://YOUR-SITE.workers.dev/admin`, sign in, then fill in Profile, Site 
 - Free Render services sleep when idle, so the first visit after a quiet spell takes several seconds
   (the site shows a "waking up" message). A free uptime pinger hitting `/health` every 10 minutes keeps it awake.
 - Changing `VITE_API_URL` needs a new frontend build; changing backend variables needs a Render redeploy.
+
+## 6. Getting found on Google
+Add these as BUILD variables in Cloudflare (next to `VITE_API_URL`), then redeploy:
+- `SITE_URL` = your site address, for example `https://portfolio.yourname.workers.dev`
+- `SITE_TITLE` = your name, shown when the link is shared
+- `SITE_DESCRIPTION` = one or two sentences about you
+- `GOOGLE_SITE_VERIFICATION` = the code from Search Console (step below)
+The build then creates `robots.txt` and `sitemap.xml` and adds the page tags. Optional: put a 1200x630 picture named
+`og-image.png` in `frontend/public/` for the preview shown when your link is shared on WhatsApp, LinkedIn and similar.
+
+Then in https://search.google.com/search-console :
+1. Add property > "URL prefix" > your site address (with a / at the end).
+2. Choose the "HTML tag" verification method, copy only the `content="..."` code, save it as `GOOGLE_SITE_VERIFICATION`,
+   redeploy, then press Verify.
+3. Sitemaps > add `sitemap.xml` > Submit.
+4. Paste your home address in the top search bar (URL inspection) > Request indexing.
+Indexing usually takes a few days to a few weeks. Check progress by searching `site:your-site-address` on Google.
+Keep the backend awake (uptime pinger on `/health`), because Google reads the page's content from your API.

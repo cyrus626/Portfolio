@@ -3,11 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { api, imageUrl } from "../api";
 import { Tags } from "../components.jsx";
+import { usePageMeta } from "../seo";
+import { useSite } from "../site";
 
 export default function ProjectPage() {
   const { slug } = useParams();
   const [project, setProject] = useState(null);
   const [error, setError] = useState(false);
+  const { data } = useSite();
 
   useEffect(() => {
     setProject(null);
@@ -17,6 +20,8 @@ export default function ProjectPage() {
       .then(setProject)
       .catch(() => setError(true));
   }, [slug]);
+
+  usePageMeta(project ? `${project.title} | ${data.settings.site_title}` : undefined, project?.summary);
 
   if (error)
     return (
