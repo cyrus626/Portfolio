@@ -177,3 +177,13 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: cente
 .card-ph { display: grid; place-items: center; padding: 1rem; text-align: center; font-weight: 700; font-size: 1.3rem; color: color-mix(in srgb, var(--accent) 75%, var(--text)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent-strong) 38%, var(--surface-2)), var(--surface-2)); }
 .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; padding: 0; }
 .swatch:hover { border-color: var(--text); }
+
+/* ---------- experience / education timeline ---------- */
+.timeline { max-width: 760px; list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 2px solid var(--border); display: grid; gap: 1.8rem; }
+.tl-item { position: relative; }
+.tl-item::before { content: ""; position: absolute; left: calc(-1.4rem - 7px); top: 0.5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-strong); box-shadow: 0 0 0 4px var(--bg); }
+.tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; }
+.tl-head h3 { margin: 0; }
+.tl-org { color: var(--accent); font-weight: 600; }
+.tl-meta { color: var(--muted); font-size: 0.9rem; }
+.tl-desc { margin: 0.5rem 0 0; white-space: pre-line; }

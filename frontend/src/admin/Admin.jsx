@@ -8,11 +8,14 @@ import ProfilePanel from "./ProfilePanel.jsx";
 import SettingsPanel from "./SettingsPanel.jsx";
 import ImagesPanel from "./ImagesPanel.jsx";
 import MessagesPanel from "./MessagesPanel.jsx";
+import { EducationPanel, ExperiencePanel } from "./TimelinePanel.jsx";
 
 const TABS = [
   ["projects", "Projects", ProjectsPanel],
   ["skills", "Skills", SkillsPanel],
   ["profile", "Profile", ProfilePanel],
+  ["experience", "Experience", ExperiencePanel],
+  ["education", "Education", EducationPanel],
   ["settings", "Site & theme", SettingsPanel],
   ["images", "Images", ImagesPanel],
   ["messages", "Messages", MessagesPanel],

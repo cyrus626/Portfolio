@@ -10,7 +10,13 @@ async function fail(res) {
     /* ignore */
   }
   if (Array.isArray(detail)) {
-    detail = detail.map((d) => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ");
+    detail = detail
+      .map((d) => {
+        const where = (d.loc || []).slice(1).join(".");
+        const msg = String(d.msg).replace(/^Value error, /, "");
+        return where ? `${where}: ${msg}` : msg;
+      })
+      .join("; ");
   }
   const err = new Error(typeof detail === "string" && detail ? detail : "Request failed");
   err.status = res.status;

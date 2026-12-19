@@ -2,7 +2,7 @@ from typing import Literal
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
@@ -135,6 +135,8 @@ def _sections() -> "SectionsCfg":
         projects=SectionCfg(title="Projects"),
         skills=SectionCfg(title="Skills"),
         about=SectionCfg(title="About"),
+        experience=SectionCfg(title="Experience"),
+        education=SectionCfg(title="Education"),
         contact=SectionCfg(title="Contact"),
     )
 
@@ -143,6 +145,8 @@ class SectionsCfg(BaseModel):
     projects: SectionCfg = SectionCfg(title="Projects")
     skills: SectionCfg = SectionCfg(title="Skills")
     about: SectionCfg = SectionCfg(title="About")
+    experience: SectionCfg = SectionCfg(title="Experience")
+    education: SectionCfg = SectionCfg(title="Education")
     contact: SectionCfg = SectionCfg(title="Contact")
 
 
@@ -159,3 +163,44 @@ class SettingsIn(BaseModel):
 
 class FromUrlIn(BaseModel):
     url: str = Field(min_length=1, max_length=2000)
+
+
+# ---------- experience and education ----------
+MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"  # "YYYY-MM", what <input type="month"> produces
+
+
+class _Dated(BaseModel):
+    location: str = Field(default="", max_length=200)
+    start_date: str = Field(pattern=MONTH)
+    end_date: str | None = Field(default=None, pattern=MONTH)
+    is_current: bool = False
+    description: str = Field(default="", max_length=3000)
+
+    @model_validator(mode="after")
+    def _check_dates(self):
+        if self.is_current:
+            self.end_date = None
+        elif self.end_date and self.end_date < self.start_date:
+            raise ValueError("The end date is before the start date")
+        return self
+
+
+class ExperienceIn(_Dated):
+    kind: Literal["work", "internship", "volunteer", "freelance"] = "work"
+    role: str = Field(min_length=1, max_length=200)
+    organization: str = Field(min_length=1, max_length=200)
+    org_url: str | None = Field(default=None, max_length=500)
+
+
+class ExperienceOut(ORM, ExperienceIn):
+    id: int
+
+
+class EducationIn(_Dated):
+    qualification: str = Field(min_length=1, max_length=200)
+    institution: str = Field(min_length=1, max_length=200)
+    institution_url: str | None = Field(default=None, max_length=500)
+
+
+class EducationOut(ORM, EducationIn):
+    id: int

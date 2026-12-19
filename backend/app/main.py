@@ -10,7 +10,7 @@ from . import models  # noqa: F401  (registers tables on Base)
 from .config import get_settings
 from .database import Base, engine
 from .ratelimit import limiter
-from .routers import auth, contact, images, profile, projects, site, skills
+from .routers import auth, contact, images, profile, projects, site, skills, timeline
 
 settings = get_settings()
 
@@ -46,6 +46,8 @@ app.add_middleware(
 
 for r in (auth, projects, skills, profile, images, contact, site):
     app.include_router(r.router)
+app.include_router(timeline.experience_router)
+app.include_router(timeline.education_router)
 
 
 @app.get("/health")

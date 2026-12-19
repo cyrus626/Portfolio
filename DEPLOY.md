@@ -63,3 +63,7 @@ Then in https://search.google.com/search-console :
 4. Paste your home address in the top search bar (URL inspection) > Request indexing.
 Indexing usually takes a few days to a few weeks. Check progress by searching `site:your-site-address` on Google.
 Keep the backend awake (uptime pinger on `/health`), because Google reads the page's content from your API.
+
+## Updating later
+When a change touches both folders, push it and wait until Render shows **Live** before the frontend finishes deploying.
+The backend creates any new database tables by itself when it starts, so no manual database step is needed.

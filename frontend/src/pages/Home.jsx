@@ -4,11 +4,12 @@ import { cvUrl, imageUrl } from "../api";
 import { useSite } from "../site";
 import { ContactForm, Tags } from "../components.jsx";
 import HeroDecor from "../HeroDecor.jsx";
+import Timeline from "../Timeline.jsx";
 import { usePageMeta } from "../seo";
 
 export default function Home() {
   const { data } = useSite();
-  const { settings, profile, projects, skills } = data;
+  const { settings, profile, projects, skills, experience, education } = data;
   const sec = settings.sections;
   const { hash } = useLocation();
 
@@ -137,6 +138,20 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </section>
+      )}
+
+      {sec.experience.visible && experience.length > 0 && (
+        <section id="experience" className="section container">
+          <h2>{sec.experience.title}</h2>
+          <Timeline items={experience} primary="role" secondary="organization" urlKey="org_url" />
+        </section>
+      )}
+
+      {sec.education.visible && education.length > 0 && (
+        <section id="education" className="section container">
+          <h2>{sec.education.title}</h2>
+          <Timeline items={education} primary="qualification" secondary="institution" urlKey="institution_url" />
         </section>
       )}
 

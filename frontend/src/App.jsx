@@ -5,7 +5,7 @@ import Home from "./pages/Home.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import Admin from "./admin/Admin.jsx";
 
-const SECTION_ORDER = ["projects", "skills", "about", "contact"];
+const SECTION_ORDER = ["projects", "skills", "about", "experience", "education", "contact"];
 
 function Layout() {
   const { data, error, slow } = useSite();

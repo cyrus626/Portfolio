@@ -5,6 +5,16 @@ import { useTheme } from "./theme";
 
 const SiteCtx = createContext(null);
 
+// Lets a newer frontend run against a backend that has not been updated yet.
+const DEFAULT_SECTIONS = {
+  projects: { visible: true, title: "Projects" },
+  skills: { visible: true, title: "Skills" },
+  about: { visible: true, title: "About" },
+  experience: { visible: true, title: "Experience" },
+  education: { visible: true, title: "Education" },
+  contact: { visible: true, title: "Contact" },
+};
+
 export function SiteProvider({ children }) {
   const { applyDefault } = useTheme();
   const [data, setData] = useState(null);
@@ -13,9 +23,10 @@ export function SiteProvider({ children }) {
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 3000);
-    Promise.all([api("/settings"), api("/profile"), api("/projects"), api("/skills")])
-      .then(([settings, profile, projects, skills]) => {
-        setData({ settings, profile, projects, skills });
+    Promise.all([api("/settings"), api("/profile"), api("/projects"), api("/skills"), api("/experience").catch(() => []), api("/education").catch(() => [])])
+      .then(([settings, profile, projects, skills, experience, education]) => {
+        settings.sections = { ...DEFAULT_SECTIONS, ...settings.sections };
+        setData({ settings, profile, projects, skills, experience, education });
         applyDefault(settings.default_theme);
       })
       .catch((e) => setError(e.message))

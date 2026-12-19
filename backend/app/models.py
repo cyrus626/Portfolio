@@ -92,3 +92,32 @@ class SiteSettings(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     data: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class Experience(Base):
+    __tablename__ = "experience"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20), default="work")  # work | internship | volunteer | freelance
+    role: Mapped[str] = mapped_column(String(200))
+    organization: Mapped[str] = mapped_column(String(200))
+    org_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    location: Mapped[str] = mapped_column(String(200), default="")
+    start_date: Mapped[str] = mapped_column(String(7))  # "YYYY-MM"
+    end_date: Mapped[str | None] = mapped_column(String(7), nullable=True)
+    is_current: Mapped[bool] = mapped_column(Boolean, default=False)
+    description: Mapped[str] = mapped_column(Text, default="")
+
+
+class Education(Base):
+    __tablename__ = "education"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    qualification: Mapped[str] = mapped_column(String(200))
+    institution: Mapped[str] = mapped_column(String(200))
+    institution_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    location: Mapped[str] = mapped_column(String(200), default="")
+    start_date: Mapped[str] = mapped_column(String(7))  # "YYYY-MM"
+    end_date: Mapped[str | None] = mapped_column(String(7), nullable=True)
+    is_current: Mapped[bool] = mapped_column(Boolean, default=False)
+    description: Mapped[str] = mapped_column(Text, default="")

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "./auth";
 import { Field, Status, useLoad, useSave } from "./hooks.jsx";
 
-const SECTION_KEYS = ["projects", "skills", "about", "contact"];
+const SECTION_KEYS = ["projects", "skills", "about", "experience", "education", "contact"];
 const PRESETS = [
   ["Purple (default)", ""],
   ["Blue", "#3b82f6"],
